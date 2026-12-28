@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="492" viewBox="0 0 1120 492" role="img" aria-labelledby="title desc">
+<title id="title">Physical network and virtual services</title>
+<desc id="desc">Four endpoints connect to an eight-port managed TP-Link switch. The Dell OptiPlex runs Proxmox VE with pfSense and Ubuntu server guests. The Ubuntu guest hosts Docker, Portainer, Pi-hole, Grafana, Prometheus and Node Exporter. This diagram groups roles, not exact port assignments.</desc>
+<defs>
+ <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#28434d"/></pattern>
+ <g id="client" fill="none" stroke="#76dfce" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="1" y="1" width="40" height="26" rx="4"/><path d="M21 27v7m-11 0h22M8 9h12m-12 6h6"/>
+ </g>
+ <style>
+ text{font-family:"Segoe UI",Arial,sans-serif;fill:#f5f9fd;font-size:22px;font-weight:600}
+ .meta{font-family:Consolas,"Liberation Mono",monospace;font-size:16px;letter-spacing:1.4px;fill:#71e1cb}
+ .small{font-size:18px;font-weight:400;fill:#c0d3e2}
+ .note{font-size:16px;fill:#9db4c4;font-weight:400}
+ .panel{fill:#112938;stroke:#355263;stroke-width:1.5}
+ .wire{fill:none;stroke:#71e1cb;stroke-width:2.5}
+ .blue{fill:#9dc8ff}
+ </style>
+</defs>
+<rect width="1120" height="492" rx="17" fill="#0a1925"/>
+<rect width="1120" height="492" rx="17" fill="url(#mesh)" opacity=".55"/>
+<text x="30" y="39" class="meta">01 / ENDPOINTS</text>
+<text x="282" y="39" class="meta">02 / SWITCHING</text>
+<text x="574" y="39" class="meta blue">03 / VIRTUALIZATION</text>
+<path d="M196 107H230V377H196M196 197H230M196 287H230M230 242H277M505 242H568" class="wire"/>
+<g transform="translate(28 73)">
+ <rect width="168" height="68" rx="9" class="panel"/>
+ <use href="#client" x="16" y="16"/>
+ <text x="75" y="42">PC A</text>
+ <circle cx="168" cy="34" r="4" fill="#71e1cb"/>
+</g>
+<g transform="translate(28 163)">
+ <rect width="168" height="68" rx="9" class="panel"/>
+ <use href="#client" x="16" y="16"/>
+ <text x="75" y="42">PC B</text>
+ <circle cx="168" cy="34" r="4" fill="#71e1cb"/>
+</g>
+<g transform="translate(28 253)">
+ <rect width="168" height="68" rx="9" class="panel"/>
+ <use href="#client" x="16" y="16"/>
+ <text x="75" y="42">PC C</text>
+ <circle cx="168" cy="34" r="4" fill="#71e1cb"/>
+</g>
+<g transform="translate(28 343)">
+ <rect width="168" height="68" rx="9" class="panel"/>
+ <use href="#client" x="16" y="16"/>
+ <text x="75" y="42">PC D</text>
+ <circle cx="168" cy="34" r="4" fill="#71e1cb"/>
+</g>
+<circle cx="230" cy="242" r="5" fill="#71e1cb"/>
+<rect x="277" y="147" width="228" height="190" rx="12" class="panel"/>
+<text x="300" y="185">TP-Link</text>
+<text x="300" y="213" class="small">8-port managed</text>
+<rect x="300" y="231" width="182" height="36" rx="5" fill="#081824" stroke="#5b7788"/>
+<rect x="308" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="329" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="350" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="371" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="392" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="413" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="434" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/><rect x="455" y="241" width="15" height="15" rx="2" fill="none" stroke="#70d7c7" stroke-width="1.7"/>
+<text x="300" y="304" class="small">VLAN separation</text>
+<rect x="568" y="72" width="524" height="340" rx="12" fill="#102336" stroke="#6492bb" stroke-width="2"/>
+<text x="592" y="110">Dell OptiPlex 5050 Micro</text>
+<text x="592" y="139" class="small">Proxmox VE  /  virtual networking</text>
+<path d="M593 161H1067" stroke="#446783" stroke-width="1.5"/>
+<g transform="translate(592 182)">
+ <rect width="153" height="207" rx="9" fill="#193348"/>
+ <text x="17" y="32" class="meta blue">VM</text>
+ <text x="17" y="70">pfSense</text>
+ <text x="17" y="112" class="small">Routing</text>
+ <text x="17" y="144" class="small">Firewall</text>
+ <text x="17" y="176" class="small">Lab policy</text>
+</g>
+<g transform="translate(759 182)">
+ <rect width="309" height="207" rx="9" fill="#193348"/>
+ <text x="17" y="32" class="meta blue">VM</text>
+ <text x="17" y="70">Ubuntu Server</text>
+ <text x="17" y="104" class="small">Docker  /  Portainer</text>
+ <text x="17" y="132" class="small">Pi-hole  /  DNS filtering</text>
+ <text x="17" y="160" class="small">Node Exporter  /  Prometheus</text>
+ <text x="17" y="188" class="small">Grafana dashboards</text>
+</g>
+<path d="M28 439H1092" stroke="#355263"/>
+<text class="note" x="28" y="470">Logical view  ·  Devices and service roles</text>
+<text class="note" text-anchor="end" x="1092" y="470">Zachary Brockman    /    Network infrastructure lab</text>
+</svg>

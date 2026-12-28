@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Follow the failure · Zachary Brockman</title>
+<style>
+:root{color-scheme:dark;--ink:#eff5f8;--dim:#a7bac7;--line:#284150;--aqua:#75e4cb;--blue:#9dc8ff;--warm:#ffb38a;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#091722;color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main,header,footer{width:min(1100px,91%);margin:auto}
+header,footer,.bar,.options,.tabs,.eyebrow,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+header b{font-size:17px;letter-spacing:-.35px}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{height:34px;width:34px;background:var(--aqua);color:#092535;display:grid;place-items:center;border-radius:9px;font-weight:800;letter-spacing:-1px}
+.eyebrow,.legend,.number,.step,.tag{font:600 12px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.eyebrow,.tag{color:var(--aqua)}
+.legend{color:var(--dim);letter-spacing:.6px}
+.hero{padding:36px 0 26px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.12;letter-spacing:-.05em;font-weight:650}
+.hero p{max-width:415px;color:var(--dim);font-size:17px}
+button{color:inherit;cursor:pointer;font:inherit;background:none;border:0;border-radius:7px;padding:0}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:hover{color:white;background:#1a3445}
+.tabs{gap:2px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tabs button{padding:13px 18px 15px;color:var(--dim);border-radius:6px 6px 0 0;border-bottom:3px solid transparent;font-weight:600}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--aqua);color:var(--ink);background:#102936}
+.number{color:var(--aqua);margin-right:10px}
+.scenario{border:1px solid #365261;border-radius:17px;background:#0e212f;overflow:hidden}
+.bar{padding:24px 28px}
+h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.7px}
+.options{gap:4px;padding:4px;background:#081721;border:1px solid var(--line);border-radius:9px}
+.options button{font-size:14px;padding:8px 14px;font-weight:600;color:var(--dim)}
+.options button[aria-pressed=true]{color:#172331;background:var(--aqua)}
+#before[aria-pressed=true]{background:var(--warm)}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;padding:27px 28px 29px;background:radial-gradient(#1e3949 1px,transparent 1px) 0 0/17px 17px,#0a1b28;border-block:1px solid var(--line)}
+.node{position:relative;background:#112c3c;border:1px solid #335262;display:flex;flex-direction:column;text-align:left;border-radius:11px;padding:17px 15px;min-width:0}
+.node:not(:last-child):after{content:"→";font:22px var(--mono);position:absolute;right:-29px;top:calc(50% - 14px);color:#648597}
+.node[aria-pressed=true]{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal);background:#173548}
+.node strong{font-size:18px;line-height:1.3;letter-spacing:-.4px}
+.node svg{color:var(--signal);width:30px;height:30px;margin-bottom:14px}
+.node .step{display:block;color:var(--signal);font-size:11px;letter-spacing:.6px;margin-top:6px}
+.pass{--signal:var(--aqua)}
+.fail{--signal:var(--warm)}
+.skip{--signal:#abc1cf;background:#102431;color:#b1c4d0}
+.explain{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:27px 28px 31px}
+.explain>div{min-width:0}
+.explain>div+div{border-left:1px solid var(--line);padding-left:30px}
+h3{font-size:21px;letter-spacing:-.4px;margin:7px 0}
+.explain p,.result p{color:#c4d3de}
+code{font:14px/1.5 var(--mono);overflow-wrap:anywhere;display:block;background:#071722;border:1px solid #2b4758;color:#bddbfc;padding:12px 15px;border-radius:8px;margin:12px 0}
+.result{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;padding:21px 0 25px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim);padding:19px 0 32px}
+footer span:first-child{color:var(--ink)}
+@media(max-width:850px){.hero{flex-direction:column;align-items:start;gap:10px}.hero p{max-width:none}.route{gap:20px;padding:18px}.node:not(:last-child):after{right:-18px;font-size:16px;top:43%}.node{padding:13px 10px}.node strong{font-size:16px}.tabs button{padding:12px}.bar{padding:18px}.explain{padding:20px;gap:20px}.explain>div+div{padding-left:20px}}
+@media(max-width:640px){header{padding:17px 0}.legend{font-size:11px}.hero{padding:25px 0 15px}.hero p{font-size:15px}.tabs{flex-wrap:nowrap;justify-content:space-between;margin-bottom:16px}.tabs button{font-size:14px;padding:10px 8px}.number{display:block;text-align:left;margin-bottom:4px}.route{grid-template-columns:1fr;gap:14px}.node{display:grid;grid-template-columns:31px 1fr auto;gap:7px;align-items:center;padding:12px 9px}.node svg{margin:0;width:24px;height:24px}.node strong{font-size:15px}.node .step{margin:0;font-size:10px}.node:not(:last-child):after{content:"↓";bottom:-15px;top:auto;left:18px;line-height:14px}.explain,.result{grid-template-columns:1fr;gap:11px}.explain>div+div{padding:16px 0 0;border-left:none;border-top:1px solid var(--line)}.options{width:100%}.options button{flex:1;padding:8px}.bar{gap:12px}footer{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">ZB</span><b>Zachary Brockman</b></div><div class="legend">CCNA &nbsp; / &nbsp; Infrastructure homelab</div></header>
+<main>
+<div class="hero"><h1>Follow the failure</h1><p>Choose a case and inspect each step. Compare the fault with the result after one change.</p></div>
+<div class="tabs" role="group" aria-label="Case">
+<button aria-pressed="true"><span class="number">01</span>Monitoring</button>
+<button aria-pressed="false"><span class="number">02</span>DNS service</button>
+<button aria-pressed="false"><span class="number">03</span>VLAN path</button>
+</div>
+<section class="scenario" aria-labelledby="caseTitle">
+<div class="bar"><h2 id="caseTitle"></h2><div class="options" role="group" aria-label="Path state"><button id="before" aria-pressed="true">Fault</button><button id="after" aria-pressed="false">After change</button></div></div>
+<div class="route" role="group" aria-label="Select a checkpoint"></div>
+<div class="explain" aria-live="polite" aria-atomic="true">
+<div><div class="eyebrow" id="checkpoint"></div><h3 id="observation"></h3><code id="sample"></code><p id="interpret"></p></div>
+<div><div class="eyebrow" id="actionLabel"></div><h3 id="decision"></h3><p id="why"></p></div>
+</div>
+</section>
+<div class="result"><div class="tag">Field note</div><p id="lesson"></p></div>
+<noscript>Enable JavaScript locally for the walkthrough. The Markdown guides in this repository cover the same cases without scripts.</noscript>
+</main>
+<footer><span>Offline simulation · Illustrative observations</span><span>No live telemetry or network requests</span></footer>
+<script>
+'use strict';
+const icons = {
+  server:'<rect x="3" y="3" width="26" height="10" rx="2"/><rect x="3" y="19" width="26" height="10" rx="2"/><path d="M8 8h2m-2 16h2m7-16h7m-7 16h7"/>',
+  dns:'<circle cx="13" cy="13" r="10"/><path d="m21 21 8 8M9 13h8m-4-4v8"/>',
+  metrics:'<path d="M3 4v24h26M6 19h5l4-12 5 17 4-8h5"/>',
+  client:'<rect x="2" y="4" width="28" height="19" rx="3"/><path d="M16 23v5M9 28h14M8 10l4 4-4 4m8 0h7"/>',
+  wire:'<path d="M3 10h25l-6-6m6 18H3l6 6M28 10l-6 6M3 22l6-6"/>',
+  policy:'<path d="M16 2 4 7v8q0 9 12 15 12-6 12-15V7zM10 15l4 4 8-9"/>'
+};
+// Each checkpoint pairs a failure-state observation with the control observation.
+const cases = [
+  {
+    title:'Why is Grafana missing data?',fault:1,
+    before:['Resolve the target first','The lookup failed before TCP 9100. Use the reachable VM endpoint as a control. Editing a dashboard cannot make Prometheus resolve a container name.'],
+    after:['Prove collection is current','Inspect the latest scrape, confirm fresh host metrics and check the instance selector in Grafana. A recovered target can still have a different label.'],
+    lesson:'I restored my scrape by using the Ubuntu VM address. The tradeoff was a dependency on a stable endpoint. A shared Docker network is another option if both services use compatible network modes.',
+    nodes:[
+      ['Prometheus','server',['The job exists','job = ubuntu','The scrape job is configured. Read its last error before changing any panel.'],['The job remains in place','job = ubuntu','The job name is unchanged, so the same job selector still applies.']],
+      ['Target lookup','dns',['Name resolution failed','lookup node-exporter … no such host','The scraper asked an external resolver for a Docker service name. There is no destination address for the HTTP request yet.'],['The address is explicit','192.0.2.70:9100','This example uses a documentation address in place of the reachable Ubuntu VM endpoint. The scrape bypasses container-name lookup.']],
+      ['Node Exporter','wire',['There is no HTTP exchange','GET /metrics  ·  not attempted','Nothing here shows the exporter itself is down. The previous lookup failed before the request could start.'],['The scrape returns samples','GET /metrics  ·  HTTP 200','Prometheus can retrieve and parse the exporter response in this scenario. Check the host identity and expected series next.']],
+      ['Grafana','metrics',['Current samples are missing','up{job="ubuntu"} = 0','In this example the target failed its last scrape. Old dashboard points may still be visible.'],['New data reaches the panel','up{job="ubuntu"} = 1','A recent scrape succeeds. Compare the timestamps of actual CPU samples with the displayed time range.']]
+    ]
+  },
+  {
+    title:'Why can’t Pi-hole start?',fault:1,
+    before:['Identify the socket owner','Inspect the address and protocol in use. Preserve host DNS while giving Pi-hole a non-conflicting bind address. Check TCP and UDP independently.'],
+    after:['Test from the intended client','Confirm a direct DNS response, compare it with the default resolver and match the question in the Pi-hole log. Host-side success proves only one part of that path.'],
+    lesson:'My lab also had a malformed Ubuntu resolver entry. Fixing it restored host lookups. The Windows timeout was a separate observation. This scenario illustrates the port conflict only.',
+    nodes:[
+      ['Ubuntu VM','server',['A local resolver is active','127.0.0.53:53  ·  local stub','The host can use a local stub resolver. The listener becomes relevant when another service asks for the same port on every address.'],['Host DNS remains available','getent ahostsv4 example.com','In this example the host resolver still works after adjusting the container binding.']],
+      ['Port binding','wire',['The socket overlaps','0.0.0.0:53  ·  address in use','Docker cannot publish the requested wildcard binding while a conflicting listener owns the port.'],['The interface is explicit','192.0.2.70:53  ·  TCP + UDP','Binding to a separate LAN address avoids this example’s loopback collision. The service should be limited to approved clients.']],
+      ['Pi-hole','dns',['The container cannot serve','DNS listener unavailable','A web interface or a ping would not prove this DNS socket is working.'],['The query is visible','portal.lab.test  ·  A','A synthetic local record provides a predictable test. The resolver sees the client question.']],
+      ['Client check','client',['The client lacks an answer','No usable DNS reply','This simulated client depends on that resolver. Inspect the listener before altering the client lease.'],['The reply matches the question','A  ·  198.51.100.42','The test record returns a documentation address. This confirms one DNS exchange, not the health of a website.']]
+    ]
+  },
+  {
+    title:'Where did the client frame go?',fault:1,
+    before:['Check ingress classification','Compare the endpoint port’s PVID with the intended untagged VLAN. Verify the uplink and gateway before changing a firewall rule.'],
+    after:['Keep the negative control','Test the approved DNS flow from the client, then confirm the same client cannot open the management interface. Check a matching firewall log for the denial.'],
+    lesson:'This is a hypothetical fault built from my physical VLAN work. A switch can have link and still classify traffic into the wrong broadcast domain. I would retain console access during a port change.',
+    nodes:[
+      ['Client C','client',['The destination is remote','192.0.2.140/26 → 192.0.2.70','The client must learn its local gateway MAC before sending a packet to the DNS server. Assume the ARP cache starts empty.'],['The IP plan is unchanged','Gateway  ·  192.0.2.129','The client and gateway are in the same /26. The DNS server is in a different subnet.']],
+      ['Access port','wire',['Wrong VLAN on ingress','Expected 30  ·  PVID 40','In this scenario an untagged ARP request enters VLAN 40. The gateway for VLAN 30 cannot receive that broadcast.'],['Membership and PVID agree','Untagged 30  ·  PVID 30','The client sends untagged frames. The switch now classifies them into the intended VLAN.']],
+      ['Gateway','policy',['The intended gateway sees no ARP','VLAN 30  ·  no matching request','There is no routed DNS flow yet. Changing a Layer 3 allow rule would leave the Layer 2 problem in place.'],['The gateway can route the packet','VLAN 30 → VLAN 20  ·  UDP 53','ARP completes and the new DNS flow matches the permitted client policy in this example.']],
+      ['DNS reply','dns',['The resolver sees no question','No corresponding query','The client has not delivered the frame to its intended gateway. A missing resolver log is consistent with that failure.'],['The permitted flow returns','A reply received  ·  management denied','The client receives a DNS answer. The separate management test is blocked, as intended by the example policy.']]
+    ]
+  }
+];
+const get = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tabs button')];
+const route = document.querySelector('.route');
+let selected = 0, recovered = false, checkpoint = 1;
+function showStep(index) {
+  checkpoint = index;
+  const data = cases[selected], node = data.nodes[index];
+  [...route.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  get('checkpoint').textContent = '0' + (index+1) + ' / ' + node[0];
+  const [headline,evidence,meaning] = node[recovered?3:2];
+  get('observation').textContent = headline;
+  get('sample').textContent = evidence;
+  get('interpret').textContent = meaning;
+}
+function render() {
+  const data = cases[selected];
+  tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(selected===i)));
+  get('before').setAttribute('aria-pressed',String(!recovered));
+  get('after').setAttribute('aria-pressed',String(recovered));
+  get('caseTitle').textContent = data.title;
+  get('lesson').textContent = data.lesson;
+  const [decision,why] = recovered?data.after:data.before;
+  get('actionLabel').textContent = recovered?'Verification':'Next action';
+  get('decision').textContent = decision;
+  get('why').textContent = why;
+  route.replaceChildren();
+  data.nodes.forEach(([name,icon],i)=>{
+    const status = recovered || i<data.fault ? 'pass' : i===data.fault?'fail':'skip';
+    const button = document.createElement('button');
+    button.className = 'node ' + status;
+    const label = {pass:'OK',fail:'Fault',skip:'Affected'}[status];
+    button.innerHTML = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[icon]+'</svg><strong>'+name+'</strong><span class="step">'+label+'</span>';
+    button.addEventListener('click',()=>showStep(i));
+    route.append(button);
+  });
+  showStep(checkpoint);
+}
+tabs.forEach((button,i)=>button.addEventListener('click',()=>{
+  selected=i; recovered=false; checkpoint=cases[i].fault; render();
+}));
+get('before').addEventListener('click',()=>{ recovered=false; render(); });
+get('after').addEventListener('click',()=>{ recovered=true; render(); });
+render();
+</script>
+</body>
+</html>

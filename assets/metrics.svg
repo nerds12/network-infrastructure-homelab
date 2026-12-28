@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="262" viewBox="0 0 1100 262" role="img" aria-labelledby="t d">
+<title id="t">Metrics request and response paths</title>
+<desc id="d">Grafana queries Prometheus. Prometheus separately scrapes Node Exporter. Query results return to Grafana and metrics return to Prometheus.</desc>
+<style>text{font:600 25px 'Segoe UI',Arial,sans-serif;fill:#f4f9fb;text-anchor:middle}.sub{font:18px 'Segoe UI',Arial,sans-serif;fill:#bfd1e0}.request,.reply{font:17px Consolas,monospace;fill:#71e1cb}.reply{fill:#a3cafe}</style>
+<rect width="1100" height="262" fill="#0a1925" rx="16"/>
+<g transform="translate(144 130)"><rect x="-114" y="-61" width="228" height="122" rx="12" fill="#163044" stroke="#446783"/><text y="-6">Grafana</text><text class="sub" y="27">Display panels</text></g><g transform="translate(550 130)"><rect x="-114" y="-61" width="228" height="122" rx="12" fill="#163044" stroke="#446783"/><text y="-6">Prometheus</text><text class="sub" y="27">Store time series</text></g><g transform="translate(956 130)"><rect x="-114" y="-61" width="228" height="122" rx="12" fill="#163044" stroke="#446783"/><text y="-6">Node Exporter</text><text class="sub" y="27">Expose metrics</text></g>
+<g transform="translate(347 0)">
+<text class="request" y="46">PromQL</text>
+<path d="M-88 99H84m-11-8 11 8-11 8" fill="none" stroke="#71e1cb" stroke-width="3"/>
+<path d="M88 158H-84m11-8-11 8 11 8" fill="none" stroke="#a3cafe" stroke-width="3"/>
+<text class="reply" y="225">Query results</text></g><g transform="translate(753 0)">
+<text class="request" y="46">GET /metrics</text>
+<path d="M-88 99H84m-11-8 11 8-11 8" fill="none" stroke="#71e1cb" stroke-width="3"/>
+<path d="M88 158H-84m11-8-11 8 11 8" fill="none" stroke="#a3cafe" stroke-width="3"/>
+<text class="reply" y="225">Samples</text></g>
+</svg>
