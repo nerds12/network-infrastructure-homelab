@@ -1,0 +1,23 @@
+# Never publish local settings, backups, packet captures or live telemetry.
+.env*
+*.pem
+*.key
+*.p12
+*.ovpn
+*.pcap*
+*.cap
+*.log
+*.bak
+*.tar*
+*.zip
+config.xml
+private/
+captures/
+backups/
+data/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+!examples/dns-lab.pcap
